@@ -1,0 +1,65 @@
+inner join
+
+use bawary_sut;
+select verilen_urun.musteri_kodu,alinan_sut.musteri_kodu
+from verilen_urun
+inner join alinan_sut
+on verilen_urun.musteri_kodu=alinan_sut.musteri_kodu;
+
+select alinan_sut.musteri_kodu,sut_tutar,urun_tutar (gözükmesini istediğimiz şeyleri buraya yazıyoruz)
+from alinan_sut
+inner join verilen urun
+on alinan sut.musteri_kodu= verilem urun.musteri kodu;
+
+select para.musteri_kodu,verilen_para,urun_tutar
+from para
+inner join verilen_urun
+on verilen_urun.musteri_kodu=para.musteri_kodu;
+
+musteri koflarını birleştirir verilen para ve urun tutar tablosunu da ekrana verir ekranda 3 tablo olur
+
+tekrara düşenleri teke düşürmek siediğimizde toplamak zorunda klaıypruz (group by kullanılır)
+
+select verilen_urun.musteri_kodu, sum(urun_tutar),sum(verilen_para) 
+from para
+inner join verilen_urun
+on verilen_urun.musteri_kodu=para.musteri_kodu
+GROUP BY verilen_urun.musteri_kodu
+ORDER BY  sum (verilen_para) desc;
+
+trigger 
+
+
+
+store procedure 
+create procedure hizala
+as
+begin 
+select verilen_urun.musteri_kodu, sum(urun_tutar),sum(verilen_para) 
+from para
+inner join verilen_urun
+on verilen_urun.musteri_kodu=para.musteri_kodu
+GROUP BY verilen_urun.musteri_kodu
+ORDER BY  sum (verilen_para) desc;
+end
+exec hizala
+parametresiz (bütün hepsi gelir)
+
+create procedure hizala2 @musterikodu int
+as
+begin 
+select verilen_urun.musteri_kodu, sum(urun_tutar),sum(verilen_para) 
+from para
+inner join verilen_urun
+on verilen_urun.musteri_kodu=para.musteri_kodu
+where para.musteri_kodu=@musterikodu
+GROUP BY verilen_urun.musteri_kodu
+ORDER BY  sum (verilen_para) desc;
+end
+
+tek bir satır gösterir parametre alır (@)
+
+
+
+
+
